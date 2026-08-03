@@ -1,0 +1,52 @@
+.callout {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  margin: 1.75rem 0;
+  padding: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  background: var(--callout-color);
+  color: var(--accent-contrast);
+}
+
+.icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.content {
+  padding: 1rem 1.25rem;
+}
+
+.title {
+  color: var(--callout-color);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.body {
+  color: var(--text);
+}
+
+.callout .body > :global(p) {
+  margin: 0;
+}
+
+.callout .body > :global(p + p) {
+  margin-top: 0.4rem;
+}
+
+.note { --callout-color: var(--info); background: color-mix(in srgb, var(--info) 7%, var(--surface)); }
+.tip { --callout-color: var(--success); background: color-mix(in srgb, var(--success) 7%, var(--surface)); }
+.warning { --callout-color: var(--warning); background: color-mix(in srgb, var(--warning) 7%, var(--surface)); }
+.danger { --callout-color: var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }

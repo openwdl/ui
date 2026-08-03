@@ -1,0 +1,39 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition:
+    background var(--motion-control-duration) var(--motion-control-ease),
+    color var(--motion-control-duration) var(--motion-control-ease),
+    border-color var(--motion-control-duration) var(--motion-control-ease),
+    transform var(--motion-control-duration) var(--motion-control-ease),
+    box-shadow var(--motion-control-duration) var(--motion-control-ease);
+}
+
+.iconButton:hover:not(:disabled) {
+  transition-delay: var(--motion-control-delay);
+  transform: translateY(var(--motion-control-lift));
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.iconButton:active:not(:disabled) {
+  transition-delay: 0ms;
+  transition-duration: var(--motion-control-press-duration);
+  transform: translateY(0);
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sm { width: 1.75rem; height: 1.75rem; font-size: 0.9rem; }
+.md { width: 2.25rem; height: 2.25rem; font-size: 1.1rem; }
+.lg { width: 2.75rem; height: 2.75rem; font-size: 1.3rem; }
