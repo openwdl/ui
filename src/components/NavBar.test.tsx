@@ -39,14 +39,13 @@ describe("NavBar", () => {
     const navigation = screen.getByRole("navigation", { name: "Primary navigation" });
     const destinationLabels = within(navigation)
       .getAllByRole("link")
-      .slice(0, 4)
+      .slice(0, 3)
       .map((link) => link.textContent);
 
     expect(destinationLabels).toEqual([
       "Docs",
       "Blog",
       "Community",
-      "Modules",
     ]);
     expect(within(navigation).queryByRole("link", { name: "About" }))
       .not.toBeInTheDocument();
@@ -58,13 +57,26 @@ describe("NavBar", () => {
       .toHaveAttribute("href", "/blog/");
     expect(within(navigation).queryByRole("link", { name: "Brand" }))
       .not.toBeInTheDocument();
-    expect(within(navigation).getByRole("link", { name: "Modules" }))
-      .toHaveAttribute("href", "https://registry.openwdl.org");
+    expect(within(navigation).queryByRole("link", { name: "Modules" }))
+      .not.toBeInTheDocument();
     expect(within(navigation).getByRole("link", { name: "OpenWDL on GitHub" }))
       .toHaveAttribute("href", "https://github.com/openwdl");
     expect(within(navigation).getByText("OpenWDL on GitHub")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get started" }))
       .toHaveAttribute("href", "/get-started/");
+  });
+
+  it("keeps every primary destination internal to the deployment base", () => {
+    render(<NavBar logo={<span>OpenWDL</span>} baseHref="/brand/" />);
+    const navigation = screen.getByRole("navigation", { name: "Primary navigation" });
+
+    // No primary destination points off-site any more; the only external link
+    // left in the nav is the GitHub utility.
+    const offBase = within(navigation)
+      .getAllByRole("link")
+      .filter((link) => !/^\/brand\//.test(link.getAttribute("href") ?? ""))
+      .map((link) => link.getAttribute("href"));
+    expect(offBase).toEqual(["https://github.com/openwdl"]);
   });
 
   it("keeps internal destinations within the deployment base", () => {
@@ -80,8 +92,8 @@ describe("NavBar", () => {
       .toHaveAttribute("href", "/brand/docs/");
     expect(screen.getByRole("link", { name: "Blog" }))
       .toHaveAttribute("href", "/brand/blog/");
-    expect(screen.getByRole("link", { name: "Modules" }))
-      .toHaveAttribute("href", "https://registry.openwdl.org");
+    expect(screen.queryByRole("link", { name: "Modules" }))
+      .not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Brand" }))
       .not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get started" }))
@@ -95,7 +107,7 @@ describe("NavBar", () => {
       "aria-current",
       "page",
     );
-    expect(screen.getByRole("link", { name: "Modules" })).not.toHaveAttribute("aria-current");
+    expect(screen.queryByRole("link", { name: "Modules" })).not.toBeInTheDocument();
   });
 
   it("marks Community as the active canonical destination", () => {
@@ -103,15 +115,20 @@ describe("NavBar", () => {
 
     expect(screen.getByRole("link", { name: "Community" }))
       .toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Modules" }))
+    expect(screen.getByRole("link", { name: "Docs" }))
       .not.toHaveAttribute("aria-current");
   });
 
-  it("does not mark Modules current for an internal active destination", () => {
+  it("marks exactly one destination current at a time", () => {
     render(<NavBar logo={<span>OpenWDL</span>} active="blog" />);
-    expect(screen.getByRole("link", { name: "Modules" }))
-      .not.toHaveAttribute("aria-current");
+    const navigation = screen.getByRole("navigation", { name: "Primary navigation" });
+    const current = within(navigation)
+      .getAllByRole("link")
+      .filter((link) => link.getAttribute("aria-current") === "page")
+      .map((link) => link.textContent);
+    expect(current).toEqual(["Blog"]);
   });
+
 
   it("labels the logo link as the OpenWDL home, not a generic brand", () => {
     render(<NavBar logo={<span>OpenWDL</span>} />);

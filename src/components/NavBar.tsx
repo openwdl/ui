@@ -34,7 +34,6 @@ const DESTINATIONS = [
   { key: "docs", label: "Docs", path: "docs/" },
   { key: "blog", label: "Blog", path: "blog/" },
   { key: "community", label: "Community", path: "community/" },
-  { key: "registry", label: "Modules", href: "https://registry.openwdl.org" },
 ] as const;
 
 function normalizeBaseHref(baseHref: string) {
@@ -147,24 +146,16 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
           aria-label="Primary navigation"
           onClick={closeFromLink}
         >
-          {DESTINATIONS.map((destination) => {
-            const href = "path" in destination
-              ? `${base}${destination.path}`
-              : destination.href;
-            const isCurrent =
-              "path" in destination && destination.key === active;
-
-            return (
-              <a
-                key={destination.key}
-                href={href}
-                className={styles.navLink}
-                aria-current={isCurrent ? "page" : undefined}
-              >
-                {destination.label}
-              </a>
-            );
-          })}
+          {DESTINATIONS.map((destination) => (
+            <a
+              key={destination.key}
+              href={`${base}${destination.path}`}
+              className={styles.navLink}
+              aria-current={destination.key === active ? "page" : undefined}
+            >
+              {destination.label}
+            </a>
+          ))}
           <span className={styles.divider} aria-hidden="true" />
           <span className={styles.utilities}>
             <a href="https://github.com/openwdl">

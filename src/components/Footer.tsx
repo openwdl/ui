@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode } from "react";
+import { type HTMLAttributes, type ReactNode, useId } from "react";
 import { FaSlack } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 import { OpenWdlLogo } from "./OpenWdlLogo";
@@ -92,6 +92,7 @@ function FooterBase({
   ...props
 }: FooterBaseProps) {
   const hasBody = Boolean(logo || tagline || columns?.length);
+  const columnIdBase = useId();
 
   return (
     <footer className={[styles.footer, className].filter(Boolean).join(" ")} {...props}>
@@ -131,21 +132,29 @@ function FooterBase({
 
             {columns?.length ? (
               <nav className={styles.nav} aria-label="Footer navigation">
-                {columns.map((column) => (
-                  <div key={column.heading} className={styles.column}>
-                    <p className={styles.columnHeading}>{column.heading}</p>
-                    <ul className={styles.columnList}>
-                      {column.links.map((link) => (
-                        <li key={link.href}>
-                          <a href={link.href} className={styles.navLink}>
-                            <span>{link.label}</span>
-                            {link.external && <ExternalIcon />}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                {columns.map((column) => {
+                  // Naming each list after its heading is what keeps repeated
+                  // link labels distinguishable — the footer legitimately has
+                  // two "Brand" links (the repository and the brand site), and
+                  // without this they are two identical links to a screen
+                  // reader. See WCAG 2.4.4.
+                  const headingId = `${columnIdBase}-${column.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+                  return (
+                    <div key={column.heading} className={styles.column}>
+                      <p className={styles.columnHeading} id={headingId}>{column.heading}</p>
+                      <ul className={styles.columnList} aria-labelledby={headingId}>
+                        {column.links.map((link) => (
+                          <li key={link.href}>
+                            <a href={link.href} className={styles.navLink}>
+                              <span>{link.label}</span>
+                              {link.external && <ExternalIcon />}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
               </nav>
             ) : null}
           </div>
@@ -172,25 +181,29 @@ const COLUMNS: FooterColumn[] = [
     heading: "Explore",
     links: [
       { label: "Home", href: "https://openwdl.org", external: true },
-      { label: "Community", href: "https://openwdl.org/community/", external: true },
-      { label: "Blog", href: "https://openwdl.org/blog/", external: true },
       { label: "Docs", href: "https://openwdl.org/docs/", external: true },
-      { label: "Get started", href: "https://openwdl.org/get-started/", external: true },
-      { label: "Brand assets", href: "https://openwdl.org/brand/", external: true },
+      { label: "Blog", href: "https://openwdl.org/blog/", external: true },
+      { label: "Community", href: "https://openwdl.org/community/", external: true },
     ],
   },
   {
-    heading: "Projects",
+    heading: "Repositories",
     links: [
       { label: "Specification", href: "https://github.com/openwdl/wdl", external: true },
       { label: "Governance", href: "https://github.com/openwdl/governance", external: true },
-      { label: "Brand repository", href: "https://github.com/openwdl/brand", external: true },
+      { label: "Brand", href: "https://github.com/openwdl/brand", external: true },
+    ],
+  },
+  {
+    heading: "Other",
+    links: [
+      { label: "Brand", href: "https://brand.openwdl.org", external: true },
     ],
   },
   {
     heading: "Contact",
     links: [
-      { label: "hello@openwdl.org", href: "mailto:hello@openwdl.org" },
+      { label: "Slack", href: SLACK_INVITE, external: true },
     ],
   },
 ];
