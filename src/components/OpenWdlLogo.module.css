@@ -1,0 +1,27 @@
+/* The `height` attribute drives sizing; width follows the intrinsic ratio. */
+.logo {
+  width: auto;
+}
+
+/* Wrapper for the theme-derived pair. It carries the accessible name, so it
+   must stay in the layout even though one of its children is hidden. */
+.auto {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+/* Dark is the default theme (no `data-theme` attribute), so the light-theme
+   artwork starts hidden and the two swap under [data-theme="light"]. Doing
+   this in CSS keeps the logo correct with no provider and no hydration flash. */
+.onLight {
+  display: none;
+}
+
+[data-theme="light"] .onDark {
+  display: none;
+}
+
+[data-theme="light"] .onLight {
+  display: inline-block;
+}

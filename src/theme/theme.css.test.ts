@@ -21,4 +21,18 @@ describe("theme.css", () => {
   it("defines an explicit dark theme selector", () => {
     expect(css).toContain('[data-theme="dark"]');
   });
+
+  it("declares the dot-grid geometry once, theme-independently, on :root", () => {
+    const declarations = css.replace(/\/\*[\s\S]*?\*\//g, "");
+    const root = /:root\s*\{([^}]*)\}/.exec(declarations)?.[1] ?? "";
+    expect(root).toContain("--dot-radius");
+    expect(root).toContain("--dot-gap");
+    expect(root).toContain("--grid-cell");
+    expect(root).not.toContain("--dot-color");
+  });
+
+  it("scopes the dot color to each theme so the texture tracks the background", () => {
+    expect(css).toMatch(/\[data-theme="dark"\][^}]*--dot-color:/s);
+    expect(css).toMatch(/\[data-theme="light"\][^}]*--dot-color:/s);
+  });
 });

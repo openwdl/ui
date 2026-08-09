@@ -2,15 +2,22 @@ import { render, screen } from "@testing-library/react";
 import { Footer } from "./Footer";
 import { Default as footerStory } from "./Footer.stories";
 
+// The default logo renders both theme candidates behind one accessible name,
+// so sizing and artwork are asserted on the inner images.
+function expectThemedLockup(logo: HTMLElement, height: string) {
+  const [dark, light] = Array.from(logo.querySelectorAll("img"));
+  expect(dark).toHaveAttribute("src", expect.stringContaining("full-cyan-logo-white-text.svg"));
+  expect(light).toHaveAttribute("src", expect.stringContaining("full-cyan-logo-black-text.svg"));
+  expect(dark).toHaveAttribute("height", height);
+  expect(light).toHaveAttribute("height", height);
+}
+
 describe("Footer", () => {
   it("renders the full OpenWDL logo by default", () => {
     render(<Footer />);
 
     const logo = screen.getByRole("img", { name: "OpenWDL" });
-    expect(logo).toHaveAttribute("height", "28");
-    expect(logo).toHaveAttribute("src", expect.stringContaining(
-      "full-cyan-logo-white-text.svg",
-    ));
+    expectThemedLockup(logo, "28");
   });
 
   it("allows consumers to suppress the default logo", () => {
@@ -23,10 +30,7 @@ describe("Footer", () => {
     render(<Footer {...footerStory.args} />);
 
     const logo = screen.getByRole("img", { name: "OpenWDL" });
-    expect(logo).toHaveAttribute("height", "28");
-    expect(logo).toHaveAttribute("src", expect.stringContaining(
-      "full-cyan-logo-white-text.svg",
-    ));
+    expectThemedLockup(logo, "28");
   });
 
   it("renders the canonical OpenWDL community footer", () => {

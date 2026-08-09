@@ -1,0 +1,108 @@
+.pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.link {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    color var(--motion-control-duration) var(--motion-control-ease),
+    opacity var(--motion-control-duration) var(--motion-control-ease);
+}
+
+/* Explicit column placement, not `justify-content`: a lone `next` keeps the
+   trailing column instead of collapsing to the start of the row. */
+.prev {
+  grid-column: 1;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.arrow {
+  flex: none;
+  transition: transform var(--motion-control-duration) var(--motion-control-ease);
+}
+
+.link:hover .titleText,
+.link:focus-visible .titleText {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.link:hover .arrow {
+  transition-delay: var(--motion-control-delay);
+}
+
+.prev:hover .arrow {
+  transform: translateX(-0.15rem);
+}
+
+.next:hover .arrow {
+  transform: translateX(0.15rem);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0.35rem;
+}
+
+/* The accent reads lighter on the light surface; firm up the eyebrow so the
+   label/title hierarchy survives the contrast flip. */
+[data-theme="light"] .label {
+  color: color-mix(in srgb, var(--text-muted) 75%, var(--text));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .pagination {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .next {
+    grid-column: 1;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

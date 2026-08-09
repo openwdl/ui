@@ -45,15 +45,23 @@ describe("UI package stylesheet contracts", () => {
     expect(buttonCss).toMatch(
       /\.button\s*\{[^}]*transition[^}]*var\(--motion-control-duration\)[^}]*var\(--motion-control-ease\)/s,
     );
+    // Anchors cannot take `disabled`, so every interactive rule must also be
+    // guarded by `aria-disabled` or a link-button would still lift while off.
     expect(buttonCss).toMatch(
-      /\.button:hover:not\(:disabled\)\s*\{[^}]*transition-delay:\s*var\(--motion-control-delay\)[^}]*translateY\(var\(--motion-control-lift\)\)/s,
+      /\.button:hover:not\(:disabled\):not\(\[aria-disabled="true"\]\)\s*\{[^}]*transition-delay:\s*var\(--motion-control-delay\)[^}]*translateY\(var\(--motion-control-lift\)\)/s,
     );
     expect(buttonCss).toMatch(
-      /\.button:hover:not\(:disabled\)\s+\.trailingIcon\s*\{[^}]*translateX\(2px\)/s,
+      /\.button:hover:not\(:disabled\):not\(\[aria-disabled="true"\]\)\s+\.trailingIcon\s*\{[^}]*translateX\(2px\)/s,
     );
     expect(buttonCss).toMatch(
-      /\.button:active:not\(:disabled\)\s*\{[^}]*transition-delay:\s*0ms[^}]*var\(--motion-control-press-duration\)/s,
+      /\.button:active:not\(:disabled\):not\(\[aria-disabled="true"\]\)\s*\{[^}]*transition-delay:\s*0ms[^}]*var\(--motion-control-press-duration\)/s,
     );
+    for (const variant of ["primary", "secondary", "ghost", "danger"]) {
+      expect(buttonCss).toMatch(
+        new RegExp(`\\.${variant}:hover:not\\(:disabled\\):not\\(\\[aria-disabled="true"\\]\\)`),
+      );
+    }
+    expect(buttonCss).toMatch(/\.button:disabled,\s*\.button\[aria-disabled="true"\]\s*\{[^}]*cursor:\s*not-allowed/s);
 
     for (const path of [
       "../components/IconButton.module.css",

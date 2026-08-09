@@ -7,7 +7,7 @@ const meta: Meta<typeof Button> = {
   component: Button,
   args: { children: "Button" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost", "danger"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
   },
 };
@@ -23,6 +23,9 @@ export const Secondary: Story = { args: { variant: "secondary" } };
 
 /** Low-emphasis ghost style. */
 export const Ghost: Story = { args: { variant: "ghost" } };
+
+/** Destructive style for irreversible actions, filled from the `--danger` token. */
+export const Danger: Story = { args: { variant: "danger" } };
 
 /** All three sizes side by side. */
 export const Sizes: Story = {
@@ -51,4 +54,24 @@ export const LiftOnHover: Story = {
     liftOnHover: true,
     trailingIcon: <FiArrowRight />,
   },
+};
+
+/**
+ * `as="a"` renders an anchor that is visually identical to the button and is
+ * exposed to assistive technology as a link. `href` is required on this branch.
+ */
+export const AsLink: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+      <Button as="a" href="#link-button" trailingIcon={<FiArrowRight />}>
+        Get started
+      </Button>
+      <Button as="a" href="#link-button" variant="secondary">
+        Browse the spec
+      </Button>
+      <Button as="a" href="#link-button" aria-disabled="true">
+        Unavailable
+      </Button>
+    </div>
+  ),
 };

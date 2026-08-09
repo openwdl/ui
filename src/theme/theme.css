@@ -25,6 +25,13 @@
   --nav-h: 3.3125rem; --space: 1.5rem;
   /* Z-index */
   --z-nav: 10; --z-overlay: 1000; --z-toast: 1100;
+  /* Dotted-grid pattern: circles strung along horizontal and vertical lines
+     that form large square cells (empty between). --dot-gap is the spacing
+     between dots along a line; --grid-cell is the line-to-line spacing (kept an
+     odd multiple of --dot-gap so dots align at the intersections). --dot-color
+     is theme-dependent, so it lives in the theme blocks below. */
+  --dot-radius: 2px; --dot-gap: 8px;
+  --grid-cell: 216px; /* 27 × --dot-gap (odd multiple) so dots align at intersections */
 }
 
 /* Dark is the default theme (applies with no data-theme attribute). */
@@ -44,6 +51,8 @@
   --success: #4ade80;
   --warning: #fbbf24;
   --danger: #f87171;
+  /* Kept a touch brighter than --bg so the texture reads softly. */
+  --dot-color: var(--gray-700);
 }
 
 /* Light theme — net-new palette derived from the primitive scales. */
@@ -61,4 +70,6 @@
   --success: #16a34a;
   --warning: #d97706;
   --danger: #dc2626;
+  /* Kept a touch darker than --bg so the texture reads softly. */
+  --dot-color: var(--gray-50);
 }

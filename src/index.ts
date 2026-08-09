@@ -43,10 +43,30 @@ export type { CodeProps } from "./components/Code";
 export { CodeBlock } from "./components/CodeBlock";
 export type { CodeBlockProps } from "./components/CodeBlock";
 
+export { Prose } from "./components/Prose";
+export type { ProseProps, ProseElement } from "./components/Prose";
+export { Table, TableScroll } from "./components/Table";
+export type { TableProps, TableScrollProps } from "./components/Table";
+export { Disclosure } from "./components/Disclosure";
+export type { DisclosureProps } from "./components/Disclosure";
+export { Tabs } from "./components/Tabs";
+export type { TabItem, TabsProps } from "./components/Tabs";
+export { Avatar, AvatarGroup } from "./components/Avatar";
+export type { AvatarProps, AvatarGroupProps } from "./components/Avatar";
+
 export { NavBar } from "./components/NavBar";
 export type { NavBarProps, NavBarActive } from "./components/NavBar";
 export { Footer } from "./components/Footer";
 export type { FooterProps } from "./components/Footer";
+export { Pagination } from "./components/Pagination";
+export type { PaginationLink, PaginationProps } from "./components/Pagination";
+export { Toc } from "./components/Toc";
+export type { TocHeading, TocHeadingPart, TocProps } from "./components/Toc";
+export { OpenWdlLogo, openWdlIconAsset } from "./components/OpenWdlLogo";
+export type { OpenWdlLogoProps, LogoMark } from "./components/OpenWdlLogo";
 
 export { copyText } from "./lib/clipboard";
 export { highlightToHtml } from "./lib/highlight";
+export { relativeLuminance, recommendLogoVariant } from "./lib/logoVariant";
+export type { LogoVariant } from "./lib/logoVariant";
+export { useActiveHeading } from "./lib/useActiveHeading";

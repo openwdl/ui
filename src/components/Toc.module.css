@@ -1,0 +1,59 @@
+.toc {
+  /* Extra sticky offset below the global navbar. Self-defaulted so the kit
+     never depends on a token the consumer might not declare; override it on
+     the element itself (e.g. `style={{ "--toc-offset": "3rem" }}`). */
+  --toc-offset: 0px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  position: sticky;
+  top: calc(var(--nav-h) + var(--toc-offset));
+  align-self: start;
+  padding: 1rem 0;
+  overflow-y: auto;
+  height: calc(100vh - var(--nav-h) - var(--toc-offset));
+  border-left: 1px solid var(--chrome-border);
+  background: var(--surface);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 0.75rem 0.5rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  line-height: 1.4;
+  padding-left: calc(var(--toc-depth, 0) * 0.75rem);
+}
+
+.link {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+
+.link:hover {
+  color: var(--text);
+  border-left-color: var(--border);
+}
+
+.link[aria-current="location"] {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 500;
+}
+
+.codeLiteral {
+  overflow-wrap: anywhere;
+}

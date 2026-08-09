@@ -1,0 +1,92 @@
+/* Typography and vertical rhythm only. Tabular styling deliberately lives in
+   Table.module.css so the two primitives never overlap. */
+.prose {
+  /* Extra offset added to anchored-heading scroll positions. Consumers with a
+     second sticky bar below the nav override this. */
+  --prose-scroll-offset: 0px;
+  /* Comfortable measure for running text, and the wider measure that code
+     blocks are allowed to break out to. */
+  --prose-measure: 82ch;
+  --prose-wide-measure: 52.5rem;
+
+  font-family: var(--font-sans);
+  color: var(--text);
+  max-width: var(--prose-measure);
+}
+
+/* Code blocks may overflow the prose measure. `.shiki` is emitted by the
+   highlighter, not by this component, so it has to be addressed globally. */
+.prose > pre,
+.prose :global(.shiki),
+.prose [class*="CodeBlock"] {
+  max-width: var(--prose-wide-measure);
+}
+
+.prose p {
+  margin: 1rem 0;
+  line-height: 1.7;
+}
+
+.prose h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.prose h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.prose h2,
+.prose h3 {
+  scroll-margin-top: calc(var(--nav-h) + var(--prose-scroll-offset));
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.prose li {
+  margin: 0.5rem 0;
+  line-height: 1.7;
+}
+
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.prose a:hover {
+  opacity: 0.85;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--border);
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  color: var(--text-muted);
+}
+
+/* Inline code only — a `code` inside a `pre` keeps the code block's own look. */
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.35em;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

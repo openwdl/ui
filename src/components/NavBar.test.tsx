@@ -3,15 +3,22 @@ import { fireEvent } from "@testing-library/react";
 import { NavBar } from "./NavBar";
 import { Default as navBarStory } from "./NavBar.stories";
 
+// The default logo renders both theme candidates behind one accessible name,
+// so sizing and artwork are asserted on the inner images.
+function expectThemedLockup(logo: HTMLElement, height: string) {
+  const [dark, light] = Array.from(logo.querySelectorAll("img"));
+  expect(dark).toHaveAttribute("src", expect.stringContaining("full-cyan-logo-white-text.svg"));
+  expect(light).toHaveAttribute("src", expect.stringContaining("full-cyan-logo-black-text.svg"));
+  expect(dark).toHaveAttribute("height", height);
+  expect(light).toHaveAttribute("height", height);
+}
+
 describe("NavBar", () => {
   it("renders the full OpenWDL logo by default", () => {
     render(<NavBar />);
 
     const logo = screen.getByRole("img", { name: "OpenWDL" });
-    expect(logo).toHaveAttribute("height", "24");
-    expect(logo).toHaveAttribute("src", expect.stringContaining(
-      "full-cyan-logo-white-text.svg",
-    ));
+    expectThemedLockup(logo, "24");
   });
 
   it("allows consumers to suppress the default logo", () => {
@@ -24,10 +31,7 @@ describe("NavBar", () => {
     render(<NavBar {...navBarStory.args} />);
 
     const logo = screen.getByRole("img", { name: "OpenWDL" });
-    expect(logo).toHaveAttribute("height", "24");
-    expect(logo).toHaveAttribute("src", expect.stringContaining(
-      "full-cyan-logo-white-text.svg",
-    ));
+    expectThemedLockup(logo, "24");
   });
 
   it("renders every canonical OpenWDL destination", () => {
