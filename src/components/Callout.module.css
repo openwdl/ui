@@ -1,37 +1,46 @@
+/* `--callout-ink` is the accessible foreground for the variant's own hue.
+   Dark theme reads the hue directly (6.1:1 at worst). Light theme cannot: the
+   raw hue on the tinted surface lands at 2.4–3.6:1 and fails AA outright, so it
+   is pulled toward the text color until every variant clears 4.5:1 while
+   staying recognisably chromatic. */
 .callout {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr);
+  --callout-ink: var(--callout-color);
   margin: 1.75rem 0;
-  padding: 0;
-  border-radius: 8px;
-  overflow: hidden;
+  padding: 0.9rem 1.1rem;
+  background: color-mix(in srgb, var(--callout-color) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--callout-color) 45%, transparent);
+  border-radius: var(--radius);
+}
+
+[data-theme="light"] .callout {
+  --callout-ink: color-mix(in srgb, var(--callout-color) 55%, var(--text));
+}
+
+/* The icon and label share one line; the body spans the full width beneath so
+   long prose keeps its measure instead of being indented past an icon column. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  align-self: stretch;
-  background: var(--callout-color);
-  color: var(--accent-contrast);
+  color: var(--callout-ink);
 }
 
 .icon svg {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-.content {
-  padding: 1rem 1.25rem;
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .title {
-  color: var(--callout-color);
+  color: var(--callout-ink);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
 }
 
 .body {
@@ -46,7 +55,7 @@
   margin-top: 0.4rem;
 }
 
-.note { --callout-color: var(--info); background: color-mix(in srgb, var(--info) 7%, var(--surface)); }
-.tip { --callout-color: var(--success); background: color-mix(in srgb, var(--success) 7%, var(--surface)); }
-.warning { --callout-color: var(--warning); background: color-mix(in srgb, var(--warning) 7%, var(--surface)); }
-.danger { --callout-color: var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.note { --callout-color: var(--info); }
+.tip { --callout-color: var(--success); }
+.warning { --callout-color: var(--warning); }
+.danger { --callout-color: var(--danger); }

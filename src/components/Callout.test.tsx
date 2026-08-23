@@ -17,9 +17,16 @@ describe("Callout", () => {
     expect(screen.getByText("Heads up")).toBeInTheDocument();
   });
 
-  it("groups the title and body in the padded content column", () => {
+  it("pairs the icon with the label on one line, above a full-width body", () => {
     render(<Callout>Admonition body.</Callout>);
-    expect(screen.getByText("Note").parentElement?.className).toContain("content");
+    const header = screen.getByText("Note").parentElement;
+
+    expect(header?.className).toContain("header");
+    expect(header?.querySelector("svg")).toBeInTheDocument();
+    // The body is a sibling of the header, not nested beside an icon column,
+    // so long prose keeps the full measure instead of being indented.
+    expect(screen.getByText("Admonition body.").parentElement)
+      .toBe(header?.parentElement);
   });
 
   it.each(["note", "tip", "warning", "danger"] as const)(

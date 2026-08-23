@@ -25,18 +25,19 @@ const META: Record<CalloutVariant, { icon: IconType; title: string }> = {
 
 /**
  * A highlighted admonition box (note / tip / warning / danger) for docs and
- * long-form content. Tinted with the matching semantic status color.
+ * long-form content. Tinted with the matching semantic status color and edged
+ * with a hairline in the same hue, so the shape holds without a heavy rail.
  */
 export function Callout({ variant = "note", title, className, children, ...props }: CalloutProps) {
   const meta = META[variant];
   const Icon = meta.icon;
   return (
     <div className={[styles.callout, styles[variant], className].filter(Boolean).join(" ")} {...props}>
-      <div className={styles.icon} aria-hidden="true"><Icon /></div>
-      <div className={styles.content}>
-        <div className={styles.title}>{title ?? meta.title}</div>
-        <div className={styles.body}>{children}</div>
+      <div className={styles.header}>
+        <span className={styles.icon} aria-hidden="true"><Icon /></span>
+        <span className={styles.title}>{title ?? meta.title}</span>
       </div>
+      <div className={styles.body}>{children}</div>
     </div>
   );
 }
