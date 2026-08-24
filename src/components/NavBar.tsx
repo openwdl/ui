@@ -16,7 +16,7 @@ import { OpenWdlLogo } from "./OpenWdlLogo";
 import styles from "./NavBar.module.css";
 
 /** Canonical destination that can be marked as the current page. */
-export type NavBarActive = "community" | "docs" | "blog";
+export type NavBarActive = "docs" | "blog";
 
 /** Props for the canonical OpenWDL {@link NavBar}. */
 export interface NavBarProps extends HTMLAttributes<HTMLElement> {
@@ -33,8 +33,14 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
 const DESTINATIONS = [
   { key: "docs", label: "Docs", path: "docs/" },
   { key: "blog", label: "Blog", path: "blog/" },
-  { key: "community", label: "Community", path: "community/" },
 ] as const;
+
+/**
+ * The primary call to action resolves into the documentation quickstart rather
+ * than a separate landing page: the shared goal across OpenWDL sites is getting
+ * a newcomer to a running workflow, and that tutorial is where it happens.
+ */
+const GET_STARTED_PATH = "docs/start/your-first-workflow/";
 
 function normalizeBaseHref(baseHref: string) {
   return `${baseHref.replace(/\/+$/, "")}/`;
@@ -165,7 +171,7 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
           </span>
         </nav>
 
-        <a href={`${base}get-started/`} className={styles.action}>
+        <a href={`${base}${GET_STARTED_PATH}`} className={styles.action}>
           <span>Get started</span>
           <span className={styles.actionIcon} aria-hidden="true">
             <FiArrowRight />

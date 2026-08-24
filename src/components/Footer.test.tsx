@@ -65,7 +65,7 @@ describe("Footer", () => {
       const list = columns.find((l) => headingOf(l) === heading) as HTMLElement;
       return within(list).getAllByRole("link").map((a) => a.textContent);
     };
-    expect(labelsIn("Explore")).toEqual(["Home", "Docs", "Blog", "Community"]);
+    expect(labelsIn("Explore")).toEqual(["Home", "Docs", "Blog"]);
     expect(labelsIn("Repositories")).toEqual(["Specification", "Governance", "Brand"]);
     expect(labelsIn("Other")).toEqual(["Brand"]);
     expect(labelsIn("Contact")).toEqual(["Slack"]);

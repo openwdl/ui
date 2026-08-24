@@ -39,18 +39,17 @@ describe("NavBar", () => {
     const navigation = screen.getByRole("navigation", { name: "Primary navigation" });
     const destinationLabels = within(navigation)
       .getAllByRole("link")
-      .slice(0, 3)
+      .slice(0, 2)
       .map((link) => link.textContent);
 
     expect(destinationLabels).toEqual([
       "Docs",
       "Blog",
-      "Community",
     ]);
     expect(within(navigation).queryByRole("link", { name: "About" }))
       .not.toBeInTheDocument();
-    expect(within(navigation).getByRole("link", { name: "Community" }))
-      .toHaveAttribute("href", "/community/");
+    expect(within(navigation).queryByRole("link", { name: "Community" }))
+      .not.toBeInTheDocument();
     expect(within(navigation).getByRole("link", { name: "Docs" }))
       .toHaveAttribute("href", "/docs/");
     expect(within(navigation).getByRole("link", { name: "Blog" }))
@@ -63,7 +62,7 @@ describe("NavBar", () => {
       .toHaveAttribute("href", "https://github.com/openwdl");
     expect(within(navigation).getByText("OpenWDL on GitHub")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get started" }))
-      .toHaveAttribute("href", "/get-started/");
+      .toHaveAttribute("href", "/docs/start/your-first-workflow/");
   });
 
   it("keeps every primary destination internal to the deployment base", () => {
@@ -86,8 +85,8 @@ describe("NavBar", () => {
       .toHaveAttribute("href", "/brand/");
     expect(screen.queryByRole("link", { name: "About" }))
       .not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Community" }))
-      .toHaveAttribute("href", "/brand/community/");
+    expect(screen.queryByRole("link", { name: "Community" }))
+      .not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Docs" }))
       .toHaveAttribute("href", "/brand/docs/");
     expect(screen.getByRole("link", { name: "Blog" }))
@@ -97,7 +96,7 @@ describe("NavBar", () => {
     expect(screen.queryByRole("link", { name: "Brand" }))
       .not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Get started" }))
-      .toHaveAttribute("href", "/brand/get-started/");
+      .toHaveAttribute("href", "/brand/docs/start/your-first-workflow/");
     expect(screen.queryByRole("link", { name: "Spec" })).not.toBeInTheDocument();
   });
 
@@ -108,15 +107,6 @@ describe("NavBar", () => {
       "page",
     );
     expect(screen.queryByRole("link", { name: "Modules" })).not.toBeInTheDocument();
-  });
-
-  it("marks Community as the active canonical destination", () => {
-    render(<NavBar logo={<span>OpenWDL</span>} active="community" />);
-
-    expect(screen.getByRole("link", { name: "Community" }))
-      .toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Docs" }))
-      .not.toHaveAttribute("aria-current");
   });
 
   it("marks exactly one destination current at a time", () => {

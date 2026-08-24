@@ -183,7 +183,6 @@ const COLUMNS: FooterColumn[] = [
       { label: "Home", href: "https://openwdl.org", external: true },
       { label: "Docs", href: "https://openwdl.org/docs/", external: true },
       { label: "Blog", href: "https://openwdl.org/blog/", external: true },
-      { label: "Community", href: "https://openwdl.org/community/", external: true },
     ],
   },
   {
