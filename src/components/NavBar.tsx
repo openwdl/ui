@@ -31,7 +31,7 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
 }
 
 const DESTINATIONS = [
-  { key: "docs", label: "Docs", path: "docs/" },
+  { key: "docs", label: "Documentation", path: "docs/" },
   { key: "blog", label: "Blog", path: "blog/" },
 ] as const;
 

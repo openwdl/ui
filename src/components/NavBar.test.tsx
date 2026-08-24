@@ -43,14 +43,14 @@ describe("NavBar", () => {
       .map((link) => link.textContent);
 
     expect(destinationLabels).toEqual([
-      "Docs",
+      "Documentation",
       "Blog",
     ]);
     expect(within(navigation).queryByRole("link", { name: "About" }))
       .not.toBeInTheDocument();
     expect(within(navigation).queryByRole("link", { name: "Community" }))
       .not.toBeInTheDocument();
-    expect(within(navigation).getByRole("link", { name: "Docs" }))
+    expect(within(navigation).getByRole("link", { name: "Documentation" }))
       .toHaveAttribute("href", "/docs/");
     expect(within(navigation).getByRole("link", { name: "Blog" }))
       .toHaveAttribute("href", "/blog/");
@@ -87,7 +87,7 @@ describe("NavBar", () => {
       .not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Community" }))
       .not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Docs" }))
+    expect(screen.getByRole("link", { name: "Documentation" }))
       .toHaveAttribute("href", "/brand/docs/");
     expect(screen.getByRole("link", { name: "Blog" }))
       .toHaveAttribute("href", "/brand/blog/");
@@ -102,7 +102,7 @@ describe("NavBar", () => {
 
   it("marks the active canonical destination", () => {
     render(<NavBar logo={<span>OpenWDL</span>} active="docs" />);
-    expect(screen.getByRole("link", { name: "Docs" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Documentation" })).toHaveAttribute(
       "aria-current",
       "page",
     );
@@ -132,7 +132,7 @@ describe("NavBar", () => {
 
     fireEvent.click(button);
     expect(button).toHaveAttribute("aria-expanded", "true");
-    const docs = screen.getByRole("link", { name: "Docs" });
+    const docs = screen.getByRole("link", { name: "Documentation" });
     docs.addEventListener("click", (event) => event.preventDefault());
     fireEvent.click(docs);
     expect(button).toHaveAttribute("aria-expanded", "false");
