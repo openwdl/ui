@@ -24,7 +24,7 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
   logo?: ReactNode;
   /** Current canonical destination. */
   active?: NavBarActive;
-  /** Root-relative deployment base for internal destinations. */
+  /** Base URL for canonical destinations (default `"https://openwdl.org/"`). */
   baseHref?: string;
   /** Stick to the top with a frosted backdrop (default `true`). */
   sticky?: boolean;
@@ -62,7 +62,7 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
   {
     logo = <OpenWdlLogo height={24} />,
     active,
-    baseHref = "/",
+    baseHref = "https://openwdl.org/",
     sticky = true,
     className,
     onBlur,

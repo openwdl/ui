@@ -133,11 +133,8 @@ function FooterBase({
             {columns?.length ? (
               <nav className={styles.nav} aria-label="Footer navigation">
                 {columns.map((column) => {
-                  // Naming each list after its heading is what keeps repeated
-                  // link labels distinguishable — the footer legitimately has
-                  // two "Brand" links (the repository and the brand site), and
-                  // without this they are two identical links to a screen
-                  // reader. See WCAG 2.4.4.
+                  // Naming each list after its heading keeps repeated link
+                  // labels distinguishable to screen readers. See WCAG 2.4.4.
                   const headingId = `${columnIdBase}-${column.heading.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                   return (
                     <div key={column.heading} className={styles.column}>
@@ -180,9 +177,10 @@ const COLUMNS: FooterColumn[] = [
   {
     heading: "Explore",
     links: [
-      { label: "Home", href: "https://openwdl.org", external: true },
-      { label: "Docs", href: "https://openwdl.org/docs/", external: true },
-      { label: "Blog", href: "https://openwdl.org/blog/", external: true },
+      { label: "Home", href: "https://openwdl.org" },
+      { label: "Documentation", href: "https://openwdl.org/docs/" },
+      { label: "Blog", href: "https://openwdl.org/blog/" },
+      { label: "Brand", href: "https://brand.openwdl.org", external: true },
     ],
   },
   {
@@ -191,12 +189,6 @@ const COLUMNS: FooterColumn[] = [
       { label: "Specification", href: "https://github.com/openwdl/wdl", external: true },
       { label: "Governance", href: "https://github.com/openwdl/governance", external: true },
       { label: "Brand", href: "https://github.com/openwdl/brand", external: true },
-    ],
-  },
-  {
-    heading: "Other",
-    links: [
-      { label: "Brand", href: "https://brand.openwdl.org", external: true },
     ],
   },
   {

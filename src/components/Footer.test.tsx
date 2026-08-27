@@ -52,38 +52,43 @@ describe("Footer", () => {
       .toBeInTheDocument();
   });
 
-  it("renders the four canonical footer columns in order", () => {
+  it("renders the three canonical footer columns in order", () => {
     render(<Footer logo={<span>OpenWDL</span>} />);
     const nav = screen.getByRole("navigation", { name: "Footer navigation" });
     const columns = within(nav).getAllByRole("list");
 
     const headingOf = (list: HTMLElement) =>
       document.getElementById(list.getAttribute("aria-labelledby") ?? "")?.textContent;
-    expect(columns.map(headingOf)).toEqual(["Explore", "Repositories", "Other", "Contact"]);
+    expect(columns.map(headingOf)).toEqual(["Explore", "Repositories", "Contact"]);
 
     const labelsIn = (heading: string) => {
       const list = columns.find((l) => headingOf(l) === heading) as HTMLElement;
       return within(list).getAllByRole("link").map((a) => a.textContent);
     };
-    expect(labelsIn("Explore")).toEqual(["Home", "Docs", "Blog"]);
+    expect(labelsIn("Explore")).toEqual(["Home", "Documentation", "Blog", "Brand"]);
     expect(labelsIn("Repositories")).toEqual(["Specification", "Governance", "Brand"]);
-    expect(labelsIn("Other")).toEqual(["Brand"]);
     expect(labelsIn("Contact")).toEqual(["Slack"]);
   });
 
-  it("distinguishes the two Brand links by their owning column", () => {
+  it("puts the brand site under Explore and marks only that Explore link as external", () => {
     render(<Footer logo={<span>OpenWDL</span>} />);
     const nav = screen.getByRole("navigation", { name: "Footer navigation" });
 
-    // Two links legitimately share the label "Brand" — the GitHub repository
-    // and the brand site. Each list is named after its heading so assistive
-    // technology can still tell them apart.
-    const hrefs = within(nav).getAllByRole("link", { name: "Brand" })
-      .map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual([
-      "https://github.com/openwdl/brand",
-      "https://brand.openwdl.org",
+    const lists = within(nav).getAllByRole("list");
+    const explore = lists[0];
+    const exploreLinks = within(explore).getAllByRole("link");
+    expect(exploreLinks.map((link) => link.textContent)).toEqual([
+      "Home",
+      "Documentation",
+      "Blog",
+      "Brand",
     ]);
+    expect(exploreLinks.slice(0, 3).every((link) => link.querySelector("svg") === null)).toBe(true);
+    expect(within(explore).getByRole("link", { name: "Brand" }))
+      .toHaveAttribute("href", "https://brand.openwdl.org");
+    expect(within(explore).getByRole("link", { name: "Brand" }).querySelector("svg"))
+      .toBeInTheDocument();
+
     for (const list of within(nav).getAllByRole("list")) {
       expect(list.getAttribute("aria-labelledby")).toBeTruthy();
       expect(document.getElementById(list.getAttribute("aria-labelledby") as string))
