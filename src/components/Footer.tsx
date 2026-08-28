@@ -180,7 +180,7 @@ const COLUMNS: FooterColumn[] = [
       { label: "Home", href: "https://openwdl.org" },
       { label: "Documentation", href: "https://openwdl.org/docs/" },
       { label: "Blog", href: "https://openwdl.org/blog/" },
-      { label: "Brand", href: "https://brand.openwdl.org", external: true },
+      { label: "Brand", href: "https://brand.openwdl.org" },
     ],
   },
   {

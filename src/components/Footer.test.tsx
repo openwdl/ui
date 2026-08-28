@@ -70,7 +70,7 @@ describe("Footer", () => {
     expect(labelsIn("Contact")).toEqual(["Slack"]);
   });
 
-  it("puts the brand site under Explore and marks only that Explore link as external", () => {
+  it("puts the Brand site under Explore without an external arrow", () => {
     render(<Footer logo={<span>OpenWDL</span>} />);
     const nav = screen.getByRole("navigation", { name: "Footer navigation" });
 
@@ -83,10 +83,11 @@ describe("Footer", () => {
       "Blog",
       "Brand",
     ]);
-    expect(exploreLinks.slice(0, 3).every((link) => link.querySelector("svg") === null)).toBe(true);
+    expect(exploreLinks.every((link) => link.querySelector("svg") === null)).toBe(true);
     expect(within(explore).getByRole("link", { name: "Brand" }))
       .toHaveAttribute("href", "https://brand.openwdl.org");
-    expect(within(explore).getByRole("link", { name: "Brand" }).querySelector("svg"))
+    const repositories = lists[1];
+    expect(within(repositories).getByRole("link", { name: "Specification" }).querySelector("svg"))
       .toBeInTheDocument();
 
     for (const list of within(nav).getAllByRole("list")) {

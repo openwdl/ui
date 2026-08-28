@@ -24,27 +24,23 @@ export interface NavBarProps extends HTMLAttributes<HTMLElement> {
   logo?: ReactNode;
   /** Current canonical destination. */
   active?: NavBarActive;
-  /** Base URL for canonical destinations (default `"https://openwdl.org/"`). */
-  baseHref?: string;
   /** Stick to the top with a frosted backdrop (default `true`). */
   sticky?: boolean;
 }
 
 const DESTINATIONS = [
-  { key: "docs", label: "Documentation", path: "docs/" },
-  { key: "blog", label: "Blog", path: "blog/" },
+  { key: "docs", label: "Documentation", href: "https://openwdl.org/docs/" },
+  { key: "blog", label: "Blog", href: "https://openwdl.org/blog/" },
 ] as const;
+
+const HOME_HREF = "https://openwdl.org/";
 
 /**
  * The primary call to action resolves into the documentation quickstart rather
  * than a separate landing page: the shared goal across OpenWDL sites is getting
  * a newcomer to a running workflow, and that tutorial is where it happens.
  */
-const GET_STARTED_PATH = "docs/start/your-first-workflow/";
-
-function normalizeBaseHref(baseHref: string) {
-  return `${baseHref.replace(/\/+$/, "")}/`;
-}
+const GET_STARTED_HREF = "https://openwdl.org/docs/start/your-first-workflow/";
 
 function assignRef<T>(ref: ForwardedRef<T>, value: T | null) {
   if (typeof ref === "function") {
@@ -62,7 +58,6 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
   {
     logo = <OpenWdlLogo height={24} />,
     active,
-    baseHref = "https://openwdl.org/",
     sticky = true,
     className,
     onBlur,
@@ -70,7 +65,6 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
   },
   forwardedRef,
 ) {
-  const base = normalizeBaseHref(baseHref);
   const [menuOpen, setMenuOpen] = useState(false);
   const navigationId = useId();
   const navigationRef = useRef<HTMLElement>(null);
@@ -139,7 +133,7 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
     >
       <div className={styles.inner}>
         {logo && (
-          <a href={base} className={styles.brand} aria-label="OpenWDL home">
+          <a href={HOME_HREF} className={styles.brand} aria-label="OpenWDL home">
             {logo}
           </a>
         )}
@@ -155,7 +149,7 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
           {DESTINATIONS.map((destination) => (
             <a
               key={destination.key}
-              href={`${base}${destination.path}`}
+              href={destination.href}
               className={styles.navLink}
               aria-current={destination.key === active ? "page" : undefined}
             >
@@ -171,7 +165,7 @@ export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar(
           </span>
         </nav>
 
-        <a href={`${base}${GET_STARTED_PATH}`} className={styles.action}>
+        <a href={GET_STARTED_HREF} className={styles.action}>
           <span>Get started</span>
           <span className={styles.actionIcon} aria-hidden="true">
             <FiArrowRight />
